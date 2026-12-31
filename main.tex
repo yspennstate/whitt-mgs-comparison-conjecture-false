@@ -1,0 +1,418 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\lec}{\le_{\mathrm c}}
+\newcommand{\leic}{\le_{\mathrm{ic}}}
+\newcommand{\lest}{\le_{\mathrm{st}}}
+
+\title[Whitt's comparison conjecture for the $M/G/s$ queue]{A counterexample to Whitt's comparison conjecture\\ for the $M/G/s$ queue}
+\author{Yitzchak Shmalo}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 60K25; Secondary 60E15, 90B22}
+\keywords{multiserver queue, $M/G/s$ queue, waiting time, convex order, light traffic, probability of delay}
+
+\begin{document}
+
+\begin{abstract}
+Whitt conjectured in 1983 that the stationary waiting time of an $M/G/s$ queue increases stochastically when the service-time distribution increases in the increasing convex order. This is true for one server and false for every $s\ge2$. For service times with finite variance, as the arrival rate $\lambda$ tends to zero, the probability of delay is $\frac{(\lambda m)^s}{s!}\bigl(1-\lambda(m-J)+o(\lambda)\bigr)$, where $m$ is the mean service time and $J$ is the expected minimum of a service time and the gap between the two smallest of $s$ equilibrium residual service times. A nondegenerate mixture of exponential distributions has $J>m/s$, and in light traffic it delays more customers than a more variable law whose values are zero or exponential. For two servers and arrival rate $11/10$ there are two mixtures of two exponential distributions, ordered in the convex order, whose probabilities of delay are in the opposite order.
+\end{abstract}
+
+\date{1 January 2027}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The conjecture}
+
+Consider the $M/G/s$ queue: customers arrive in a Poisson stream of rate $\lambda$, there are $s$ identical servers and unlimited waiting room, service is first come first served, and the service times are independent copies of a random variable $S\ge0$, independent of the arrivals. Let $W_S$ be the waiting time until the beginning of service in the stationary queue. Write $X\lest Y$, $X\leic Y$ and $X\lec Y$ if $\E f(X)\le\E f(Y)$ for all functions $f$, for which the expectations exist, that are nondecreasing, nondecreasing and convex, and convex, respectively. The relation $X\lec Y$ forces $\E X=\E Y$ and says that $Y$ is more variable than $X$.
+
+Whitt \cite{Whitt} asked how the variability of $S$ affects the waiting time, and stated the following as his boldest conjecture.
+
+\begin{conjecture}[{\cite[Conjecture 1.1]{Whitt}}]\label{conj}
+In the $M/G/s$ queue, if $S\leic T$ then $W_S\lest W_T$.
+\end{conjecture}
+
+For one server this is a theorem, of Rolski and Stoyan \cite{RS76} when $S\lec T$ and of Daley and Rolski \cite{DR} in general. For several servers Whitt gave evidence of three kinds \cite{Whitt}. The light-traffic theorem of Burman and Smith \cite{BS} gives, for every $x\ge0$,
+\begin{equation}\label{eq:BS}
+\lim_{\lambda\downarrow0}\lambda^{-s}\,\P(W_S>x)=\frac{1}{s!}\bigl(\E(S-x)^+\bigr)^s
+\end{equation}
+for the service laws that their theorem covers, and the right side is ordered as the conjecture predicts. The heavy-traffic limit is ordered in the same way \cite[Section 5]{Whitt}. And the conjecture holds for the service laws that are zero with some probability and otherwise exponential \cite[Section 6]{Whitt}. Under $S\lec T$ the two sides of \eqref{eq:BS} are equal at $x=0$, so the leading term does not compare the two probabilities of delay $\P(W_S>0)$ and $\P(W_T>0)$. These probabilities are where the conjecture fails.
+We prove that Conjecture~\ref{conj} is false for every $s\ge2$, also when $S\lec T$.
+
+\subsection{Results}
+
+Throughout, $s\ge2$, $m=\E S>0$ and
+\[
+L(t)=\E(S-t)^+=\int_t^\infty\P(S>u)\,du .
+\]
+The \emph{equilibrium residual law} of $S$ has density $\P(S>t)/m$ on $(0,\infty)$ and tail $L(t)/m$.
+
+\begin{theorem}\label{thm:light}
+Assume $\E S^2<\infty$. Let $R_1,\dots,R_s$ be independent with the equilibrium residual law of $S$, independent of $S$, let $R_{(1)}\le R_{(2)}$ be the two smallest of them, and let
+\[
+J=\E\min\{S,\,R_{(2)}-R_{(1)}\}.
+\]
+Then, as $\lambda\downarrow0$,
+\begin{equation}\label{eq:light}
+\P(W_S>0)=\frac{(\lambda m)^s}{s!}\Bigl(1-\lambda(m-J)+o(\lambda)\Bigr),
+\end{equation}
+and
+\begin{equation}\label{eq:J}
+J=\frac{s}{m^s}\int_0^\infty\!\!\int_0^\infty\P(S>u)\,\P(S>t)\,L(t+u)^{s-1}\,dt\,du .
+\end{equation}
+\end{theorem}
+
+At $x=0$ this adds the next term to the limit \eqref{eq:BS} of Burman and Smith. In words, the service law beyond its mean first enters the probability of delay at order $\lambda^{s+1}$, and it enters through the single number $J$. Comparing $J$ with its value $m/s$ for exponential service gives the following.
+
+\begin{theorem}\label{thm:main}
+Suppose that $S$ satisfies
+\begin{enumerate}
+\item[(a)] $m\,L(t+u)\ge L(t)\,L(u)$ for all $t,u\ge0$;
+\item[(b)] for some $b>0$, $L(t)\le m\,e^{-t/b}$ for all $t\ge0$;
+\item[(c)] the law of $S$ is not that of a variable which is zero or else exponential with one fixed mean.
+\end{enumerate}
+Let $U$ be zero with probability $1-m/b$ and exponential with mean $b$ with probability $m/b$. Then $S\lec U$, and for every $s\ge2$ there is $\lambda_0>0$, depending on $s$ and the law of $S$, such that for $0<\lambda<\lambda_0$
+\[
+\P(W_S>0)>\P(W_U>0).
+\]
+Suppose moreover that $\P(S\le x)\le Mx$ for all $x\ge0$ and some $M$, let $b'>b$, let $E$ be exponential with mean one, and let $T_\varepsilon$ be $\varepsilon E$ with probability $(b'-m)/(b'-\varepsilon)$ and $b'E$ otherwise. For all sufficiently small $\varepsilon>0$ one has $\E T_\varepsilon=m$, $\E(S-t)^+<\E(T_\varepsilon-t)^+$ for every $t>0$, and $\P(W_S>0)>\P(W_{T_\varepsilon}>0)$ for all $\lambda$ below a positive bound depending on $s$, $\varepsilon$ and the law of $S$.
+\end{theorem}
+
+Condition (a) says that the equilibrium residual law is new worse than used. It holds when the mean residual life $L(t)/\P(S>t)$ is nondecreasing, and so for all laws of decreasing failure rate \cite{BP}. If the failure rate also stays at least $1/b$, then (b) holds. Theorem~\ref{thm:main} therefore applies to every mixture $S=AE$ of exponential laws, where $A$ takes finitely many positive values, at least two, and is independent of $E$. Its first assertion also applies to every gamma law with shape parameter less than one. For the mixtures, both $S$ and $T_\varepsilon$ have bounded densities and no atom. Hence Conjecture~\ref{conj} fails for every $s\ge2$, already for $\lec$ and already within mixtures of exponential distributions.
+
+The next theorem gives a failure at a fixed arrival rate, with traffic intensity $11/20$.
+
+\begin{theorem}\label{thm:explicit}
+Let $s=2$, $\lambda=11/10$, let $E$ be exponential with mean one, and let
+\[
+S=\begin{cases}E/5&\text{with probability }3/7,\\ 8E/5&\text{with probability }4/7,\end{cases}
+\qquad
+T=\begin{cases}E/1000&\text{with probability }200/533,\\ 8E/5&\text{with probability }333/533.\end{cases}
+\]
+Both have mean one, $S\lec T$, and $\E(S-t)^+<\E(T-t)^+$ for every $t>0$. Nevertheless
+\[
+0.39287<\P(W_S>0)<0.39290,\qquad 0.39034<\P(W_T>0)<0.39037 .
+\]
+Moreover, with $\beta=10001/10000$ one has $\E(S-t)^+<\E(\beta T-t)^+$ for every $t\ge0$, and
+\[
+0.39041<\P(W_{\beta T}>0)<0.39044 .
+\]
+\end{theorem}
+
+Since $x\mapsto\P(W>x)$ is right continuous, each of these inequalities between probabilities of delay persists for all small positive waiting thresholds $x$.
+
+Theorem~\ref{thm:explicit} also bears on two suggestions of \cite[Section 2]{Whitt}. In case Conjecture~\ref{conj} is false, Whitt proposes to require $\E(S-x)^+<\E(T-x)^+$ for all $x$. The pair $S,\beta T$ satisfies this and still violates the conclusion. He also suggests that all derivatives of $\P(W_S>x)$ with respect to $\lambda$ at $\lambda=0$ are ordered. For the pairs of Theorem~\ref{thm:main}, at $x=0$, the terms of order $\lambda^s$ agree and the terms of order $\lambda^{s+1}$ are in the opposite order. Whitt's conjecture on mean waiting times \cite[Conjecture 1.2]{Whitt} is a separate question. Gupta, Harchol-Balter, Dai and Zwart \cite{GHDZ} showed that the first two moments of $S$ are far from determining that mean.
+
+\subsection{The idea}
+
+At $x=0$ the leading term in \eqref{eq:BS} is that of the queue in which a customer who finds every server busy is lost. In that loss system the stationary state is known exactly, by the work of Sevast'yanov \cite{Se} and Tak\'acs \cite{Ta}. The waiting system differs from it only in what happens to a customer who finds all servers busy, and the effect of letting one such customer wait can be followed by running both versions with the same later arrivals, in the workload description of Kiefer and Wolfowitz \cite{KW}. This gives, for every $\lambda<1/m$, the identity
+\[
+\P(W_S>0)=B(s,\lambda m)\,\bigl(1+\lambda\,\E D_\lambda\bigr),
+\]
+where $B(s,a)$ is Erlang's loss probability and $D_\lambda\ge0$ is the extra time during which all servers are busy when one customer is added to a queue whose servers are all busy (Proposition~\ref{prop:identity}). As $\lambda\downarrow0$ no further customer arrives while the extra one matters, and $D_\lambda$ becomes $\min\{S,R_{(2)}-R_{(1)}\}$: the added customer starts when the first server becomes free, and all servers stay busy until that customer leaves or a second server becomes free (Figure~\ref{fig:D0}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.7cm,y=0.45cm,font=\small]
+% without the added customer
+\draw[line width=4pt,black!45] (0,2)--(1.2,2) (0,1)--(3,1) (0,0)--(4,0);
+\node[right] at (1.2,2) {$R_{(1)}$};
+\node[right] at (3,1) {$R_{(2)}$};
+\node[right] at (4,0) {$R_{(3)}$};
+\draw[thick,|-|] (0,3.1)--(1.2,3.1) node[midway,above] {all busy};
+% with the added customer
+\begin{scope}[yshift=-2.6cm]
+\draw[line width=4pt,black!45] (0,2)--(1.2,2) (0,1)--(3,1) (0,0)--(4,0);
+\draw[line width=4pt,black] (1.2,2)--(2.4,2);
+\node[right] at (2.4,2) {$R_{(1)}+S$};
+\node[right] at (3,1) {$R_{(2)}$};
+\node[right] at (4,0) {$R_{(3)}$};
+\draw[thick,|-|] (0,3.1)--(2.4,3.1);
+\node[above] at (0.6,3.1) {all busy};
+\draw[dashed] (1.2,3.1)--(1.2,2);
+\node[above] at (1.8,3.1) {$D_0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Three servers that are all busy, followed without new arrivals. Above, no customer waits. Below, one customer with service time $S$ (black) waits and starts at time $R_{(1)}$. The extra time with all servers busy is $D_0=\min\{S,R_{(2)}-R_{(1)}\}$; here it equals $S$.}
+\label{fig:D0}
+\end{figure}
+
+\section{Waiting queue and loss queue}
+
+The state of the queue at time $t$ is described, following Kiefer and Wolfowitz \cite{KW}, by the vector $V(t)\in[0,\infty)^s$, taken up to the order of its entries, whose $i$-th entry is the time that server $i$ still needs in order to finish the customers who have arrived by time $t$ and are assigned to it. Between arrivals every positive entry decreases at rate one. A customer with service time $x$ adds $x$ to a smallest entry, and waits for a time equal to that entry. Let $f(v)=1$ if all entries of $v$ are positive and $f(v)=0$ otherwise. Since Poisson arrivals see time averages \cite{Wolff82}, $\P(W_S>0)=\P(f(V)=1)$, with $V$ stationary. We assume $\lambda m<1$. Then $V$ returns to the zero vector again and again, at intervals of finite mean.
+
+In the loss queue a customer who finds $f=1$ leaves without service. Its state is a vector of the same kind. The stationary number of positive entries equals $j\le s$ with probability proportional to $(\lambda m)^j/j!$, and given $j$ the positive entries are independent with the equilibrium residual law \cite{Se,Ta}. (Customers with zero service time change nothing.) In particular the stationary probability of $f=1$ is
+\[
+B(s,a)=\frac{a^s/s!}{\sum_{j=0}^sa^j/j!},\qquad a=\lambda m,
+\]
+and conditionally on $f=1$ the state is $R=(R_1,\dots,R_s)$.
+
+For a state $v$ and $x\ge0$ let $v\oplus x$ be $v$ with $x$ added to a smallest entry, and let $\Phi_t(v)$ be the state at time $t$ of the waiting queue started from $v$, driven by arrivals that are independent of $v$ and $x$. The recursion of \cite{KW} is monotone: if the ordered entries of $v$ are at most those of $v'$, this remains so for $\Phi_t(v)$ and $\Phi_t(v')$, with the same arrivals. Hence
+\[
+g_t(v,x)=f(\Phi_t(v\oplus x))-f(\Phi_t(v))\in\{0,1\}.
+\]
+Put $D_\lambda=\int_0^\infty g_t(R,S)\,dt$, where $R$, $S$ and the arrivals are independent.
+
+\begin{proposition}\label{prop:identity}
+If $\lambda m<1$, then $\P(W_S>0)=B(s,\lambda m)\,(1+\lambda\,\E D_\lambda)$.
+\end{proposition}
+
+\begin{proof}
+Fix $\tau>0$. Let $Y$ be the loss queue with $Y(0)$ distributed as its stationary state, and let $\tau_1<\tau_2<\cdots$ be the arrival times in $(0,\infty)$, with service times $S_1,S_2,\dots$. For $k\ge0$ let $X^{(k)}$ be the queue started from $Y(0)$ which treats the first $k$ arrivals by the loss rule and all later ones by the waiting rule, and let $N$ be the number of arrivals in $(0,\tau]$. Then $X^{(0)}=X$ is the waiting queue and $X^{(N)}(\tau)=Y(\tau)$, so
+\[
+f(X(\tau))-f(Y(\tau))=\sum_{k=1}^{N}\Bigl[f(X^{(k-1)}(\tau))-f(X^{(k)}(\tau))\Bigr].
+\]
+The queues $X^{(k-1)}$ and $X^{(k)}$ agree with $Y$ before $\tau_k$. If $f(Y(\tau_k-))=0$ they remain equal. If $f(Y(\tau_k-))=1$, then at time $\tau_k$ the first is in the state $Y(\tau_k-)\oplus S_k$ and the second in the state $Y(\tau_k-)$, and both then follow the waiting rule with the same arrivals. So the $k$-th term equals $f(Y(\tau_k-))$ times the variable $g_{\tau-\tau_k}(Y(\tau_k-),S_k)$ formed with the arrivals after $\tau_k$. The state $Y(u-)$ depends only on $Y(0)$ and the arrivals before $u$. By the Mecke formula for Poisson processes, and since $Y(u)$ is stationary,
+\[
+\E f(X(\tau))-B=\lambda\int_0^\tau\E\bigl[f(Y(u))\,g_{\tau-u}(Y(u),S)\bigr]\,du
+=\lambda B\int_0^\tau\E g_v(R,S)\,dv,
+\]
+where $B=B(s,\lambda m)$. Now let $\tau\to\infty$. The waiting queue regenerates when it is empty, the cycle lengths have a density and a finite mean, and it empties almost surely from the initial state $Y(0)$. Hence the law of $X(\tau)$ converges in total variation to the stationary one \cite[Chapter VI]{As}, and $\E f(X(\tau))\to\P(W_S>0)$. The integral increases to $\E D_\lambda$.
+\end{proof}
+
+\section{Light traffic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:light}]
+Here $B(s,\lambda m)=\frac{(\lambda m)^s}{s!}(1-\lambda m+O(\lambda^2))$, so by Proposition~\ref{prop:identity} it suffices to show that $\E D_\lambda\to J$.
+
+Let $\sigma$ be the first time at which $\Phi_t(R\oplus S)=0$. By monotonicity $\Phi_\sigma(R)=0$ too, and the two queues coincide from then on, so $D_\lambda\le\sigma$. While the sum of the entries of the state is positive, it decreases at rate at least one between arrivals. Hence $\sigma\le\bar\sigma$, the first time at which a single server that starts with the work $w=R_1+\cdots+R_s+S$ and receives the same arrivals becomes idle, and $\E\bar\sigma=\E w/(1-\lambda m)$. This is finite because $\E R_i=\E S^2/(2m)$. Now fix $\lambda_0<1/m$ and obtain the arrivals of every rate $\lambda\le\lambda_0$ from those of rate $\lambda_0$ by keeping the $k$-th one when $\xi_k\le\lambda/\lambda_0$, where the $\xi_k$ are independent uniform variables. All the $D_\lambda$ with $\lambda\le\lambda_0$ are then bounded by the variable $\bar\sigma$ formed at rate $\lambda_0$. Almost surely only finitely many arrivals of rate $\lambda_0$ occur before $\bar\sigma$, and none of them is kept when $\lambda$ is small. So $D_\lambda$ is eventually equal to its value $D_0$ without arrivals, and $\E D_\lambda\to\E D_0$ by dominated convergence.
+
+Without arrivals, the state $R$ has all entries positive exactly for $t<R_{(1)}$. In the state $R\oplus S$ the added customer starts at time $R_{(1)}$, and all servers are busy exactly until $\min\{R_{(1)}+S,R_{(2)}\}$. Hence $D_0=\min\{S,R_{(2)}-R_{(1)}\}$ and $\E D_0=J$.
+
+For \eqref{eq:J}, the $R_i$ have a density, so
+\[
+\P(R_{(2)}-R_{(1)}>u)=s\int_0^\infty\frac{\P(S>t)}{m}\Bigl(\frac{L(t+u)}{m}\Bigr)^{s-1}dt ,
+\]
+and $J=\int_0^\infty\P(S>u)\,\P(R_{(2)}-R_{(1)}>u)\,du$.
+\end{proof}
+
+\section{The counterexamples}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Condition (b) implies that $S$ has finite moments of all orders. Also $L(t)\ge m-t$, and letting $t\downarrow0$ in $m-t\le me^{-t/b}$ shows that $m\le b$, so the law of $U$ is defined. It has mean $m$ and $\E(U-t)^+=me^{-t/b}$. By (b) and the stop-loss criterion for the convex order \cite[Section 1.5]{MS}, $S\lec U$.
+
+\emph{The value of $J$ for $U$.} The equilibrium residual law of $U$ is exponential with mean $b$. So $R_{(2)}-R_{(1)}$ is exponential with mean $b/(s-1)$, and $J(U)=\frac mb\cdot\frac bs=\frac ms$.
+
+\emph{The value of $J$ for $S$.} Let $H(t)=L(t)/m$ and $h(t)=\P(S>t)/m$, so that $-H'=h$ almost everywhere and (a) reads $H(t+u)\ge H(t)H(u)$. Then
+\begin{equation}\label{eq:spacing}
+\P(R_{(2)}-R_{(1)}>u)=s\int_0^\infty h(t)\,H(t+u)^{s-1}\,dt\ge H(u)^{s-1}\int_0^\infty s\,h(t)\,H(t)^{s-1}\,dt=H(u)^{s-1},
+\end{equation}
+(Figure~\ref{fig:spacing} shows an example) and therefore
+\[
+J\ge\int_0^\infty\P(S>u)\,H(u)^{s-1}\,du=m\int_0^\infty h\,H^{s-1}=\frac ms .
+\]
+Suppose that $J=m/s$. By (a), $H(nu)\ge H(u)^n$, and $H(u)>0$ for small $u$, so $H$ is positive everywhere, and then so is $\P(S>u)$. Hence equality holds in \eqref{eq:spacing} for almost every $u$. Since $h>0$ and $H$ is continuous, this gives $H(t+u)=H(t)H(u)$ for all $t,u\ge0$, so $H(t)=e^{-t/c}$ for some $c>0$. Differentiating $L(t)=me^{-t/c}$ gives $\P(S>t)=(m/c)e^{-t/c}$, so $S$ is zero or else exponential with mean $c$, against (c). Hence $J>m/s$.
+
+Theorem~\ref{thm:light}, applied to $S$ and to $U$, gives
+\[
+\P(W_S>0)-\P(W_U>0)=\frac{(\lambda m)^s}{s!}\,\lambda\,\Bigl(J-\frac ms+o(1)\Bigr)>0
+\]
+for all small $\lambda$. (The value $\P(W_U>0)$ is Erlang's delay probability for the $M/M/s$ queue with offered load $\lambda m$ \cite[Section 6]{Whitt}.)
+
+\emph{The service law $T_\varepsilon$.} Put $q=(b'-m)/(b'-\varepsilon)$, $q_0=(b'-m)/b'$, $\delta=q_0/(4M)$ and $\kappa=m(1-e^{-\delta(1/b-1/b')})$, and let $0<\varepsilon<\min\{\delta,\kappa,m\}$. Then $q\in(0,1)$, $q\ge q_0$ and $\E T_\varepsilon=m$. For $0<x\le\delta$,
+\[
+\P(T_\varepsilon\le x)\ge q(1-e^{-x/\varepsilon})\ge\frac{q_0x}{x+\varepsilon}\ge\frac{q_0x}{2\delta}=2Mx>\P(S\le x).
+\]
+Since $\E(X-t)^+=m-t+\int_0^t\P(X\le x)\,dx$ for every $X\ge0$ with mean $m$, this proves $\E(S-t)^+<\E(T_\varepsilon-t)^+$ for $0<t\le\delta$. For $t\ge\delta$,
+\[
+\E(T_\varepsilon-t)^+\ge(1-q)b'e^{-t/b'}\ge(m-\varepsilon)e^{-t/b'}>(m-\kappa)e^{-t/b'}\ge me^{-t/b}\ge\E(S-t)^+ .
+\]
+Hence $S\lec T_\varepsilon$. Finally let $\varepsilon\downarrow0$. For all $x,t>0$,
+\[
+\P(T_\varepsilon>x)\to\frac m{b'}e^{-x/b'},\qquad \E(T_\varepsilon-t)^+\to me^{-t/b'},
+\]
+with $\P(T_\varepsilon>x)\le e^{-x/b'}$ and $\E(T_\varepsilon-t)^+\le b'e^{-t/b'}$. By \eqref{eq:J} and dominated convergence, $J(T_\varepsilon)$ tends to the value of $J$ for the law that is zero or exponential with mean $b'$, which is $m/s$. So $J(T_\varepsilon)<J$ for small $\varepsilon$, and Theorem~\ref{thm:light} applied to $S$ and to $T_\varepsilon$ gives $\P(W_S>0)>\P(W_{T_\varepsilon}>0)$ for all small $\lambda$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=4.6cm,y=5cm,font=\small]
+\draw[->] (0,0)--(2.15,0) node[right] {$u$};
+\draw[->] (0,0)--(0,1.12);
+\foreach \x in {0.5,1,1.5,2} \draw (\x,0)--(\x,-0.02) node[below] {$\x$};
+\foreach \y in {0.5,1} \draw (0,\y)--(-0.015,\y) node[left] {$\y$};
+\draw[thick,domain=0:2,samples=80] plot (\x,{13/525*exp(-5*\x)+512/525*exp(-5*\x/8)});
+\draw[thick,dashed,domain=0:2,samples=80] plot (\x,{3/35*exp(-5*\x)+32/35*exp(-5*\x/8)});
+\draw[thick] (1.25,1.0)--(1.45,1.0) node[right] {$\P(R_{(2)}-R_{(1)}>u)$};
+\draw[thick,dashed] (1.25,0.86)--(1.45,0.86) node[right] {$H(u)$};
+\end{tikzpicture}
+\caption{The two sides of \eqref{eq:spacing} for $s=2$ and the law $S$ of Theorem~\ref{thm:explicit}. Their difference is $\frac{32}{525}(e^{-5u/8}-e^{-5u})$, and its integral against $\P(S>u)$ is $J-\frac m2=\frac{16}{675}$.}
+\label{fig:spacing}
+\end{figure}
+
+\begin{remark}
+If the inequality in (a) is reversed, so that the equilibrium residual law is new better than used, then \eqref{eq:spacing} is reversed and $J\le m/s$. This covers the laws of increasing failure rate, a class to which Whitt suggests restricting the conjecture \cite[Section 7]{Whitt}. For them the term of order $\lambda^{s+1}$ does not exceed that of exponential service with the same mean.
+\end{remark}
+
+\section{Two servers at arrival rate $11/10$}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+\emph{The order of the service laws.} Construct $T$ from $S$ with the same exponential variable: keep $8E/5$, and replace $E/5$ by $E/1000$ with probability $1400/1599$ and by $8E/5$ with probability $199/1599$. The result has the law of $T$, and its conditional expectation given $S$ is $S$. So $S\lec T$. On the event that $E/5$ is replaced and $E/1000<t<8E/5$, which has positive probability for every $t>0$, the two possible new values lie on opposite sides of $t$, and Jensen's inequality for $x\mapsto(x-t)^+$ is strict. Hence $\E(S-t)^+<\E(T-t)^+$ for $t>0$. Since $\beta>1$ and $T$ is unbounded, $\E(\beta T-t)^+>\E(T-t)^+\ge\E(S-t)^+$ for all $t\ge0$.
+
+\emph{The Markov chain.} Each of the three service laws is a mixture of two exponential laws, and the class of a customer may be drawn when the service begins. The number of customers, together with the classes of the customers in service, is then a Markov chain with generator $Q$, and $\P(W>0)=\pi(\{n\ge2\})$, where $n$ is the number of customers and $\pi$ the stationary law. Let $\mathcal A=\{n\le80\}$, let $Q_{\mathcal A}$ be the restriction of $Q$ to $\mathcal A$, with the diagonal of $Q$, and solve
+\[
+(-Q_{\mathcal A})\,\theta=1,\qquad(-Q_{\mathcal A})\,\eta=\1_{\{n\ge2\}}
+\]
+on $\mathcal A$. Here $\theta(y)$ is the expected time to leave $\mathcal A$ from $y$, and $\eta(y)$ the expected part of that time with both servers busy. The stationarity equations on $\mathcal A$ read $\pi_{\mathcal A}(-Q_{\mathcal A})=\nu$, where the vector $\nu\ge0$ of flows into $\mathcal A$ is carried by the states with $n=80$. Hence $\pi(\mathcal A)=\nu\theta$ and $\pi(\mathcal A\cap\{n\ge2\})=\nu\eta$, and
+\[
+\ell\le\frac{\pi(\mathcal A\cap\{n\ge2\})}{\pi(\mathcal A)}\le r,\qquad
+\ell=\min_{n(y)=80}\frac{\eta(y)}{\theta(y)},\quad r=\max_{n(y)=80}\frac{\eta(y)}{\theta(y)} .
+\]
+
+\emph{The states outside $\mathcal A$.} All three laws are dominated, customer by customer, by $bE$ with $b=8/5$ for $S$ and $T$ and $b=8\beta/5$ for $\beta T$. By the monotonicity of the recursion of \cite{KW}, $n$ is stochastically at most the number of customers in the $M/M/2$ queue with mean service time $b$, whose traffic intensity $\rho=11b/20$ is less than one. Therefore
+\[
+\pi(\mathcal A^c)\le\gamma=\frac{2\rho^2}{1+\rho}\,\rho^{79}.
+\]
+All states outside $\mathcal A$ have both servers busy, so
+\begin{equation}\label{eq:enclose}
+\ell\le\P(W>0)\le r+\gamma\,(1-r).
+\end{equation}
+
+\emph{The numbers.} The system for $\theta$ and $\eta$ has rational coefficients. The program in the folder \texttt{code} solves it in exact arithmetic, checks every equation, and evaluates the two sides of \eqref{eq:enclose}. It gives
+\begin{center}
+\begin{tabular}{lcc}
+service law & lower bound & upper bound\\
+$S$ & $0.3928726$ & $0.3928932$\\
+$T$ & $0.3903458$ & $0.3903666$\\
+$\beta T$ & $0.3904100$ & $0.3904310$
+\end{tabular}
+\end{center}
+These are the bounds of the theorem.
+\end{proof}
+
+\section{Open problems}
+
+\emph{The arrival rate.} The proof of Theorem~\ref{thm:main} compares the two queues only as $\lambda\downarrow0$, where $D_\lambda$ is replaced by $D_0$, and it gives no bound for $\lambda_0$. For $\lambda>0$ the variable $D_\lambda$ depends on the later arrivals, and the inequality \eqref{eq:spacing} says nothing about them. Let $S$ be a mixture of two exponential laws with different means. Is $\P(W_S>0)>\P(W_U>0)$ for every $\lambda<s/m$?
+
+\emph{Erlang service.} Let $E_k$ be the gamma law with integer shape $k$ and mean one. Whitt singles out the comparison of $E_{k+1}$ with $E_k$, for which $E_{k+1}\lec E_k$, a case that Miyazawa also conjectured \cite[Section 1]{Whitt}. These laws have increasing failure rate, so the comparison with exponential service goes the expected way. To second order in light traffic the conjecture asks that $J(E_{k+1})\le J(E_k)$. Exact computation confirms this for $k\le11$ and $s\in\{2,3,5\}$. The argument for Theorem~\ref{thm:main} compares $J$ only with its value for one law and does not order two general laws. Is $J(E_k)$ decreasing in $k$ for all $s$?
+
+\emph{Increasing failure rate.} Does Conjecture~\ref{conj} hold when $S$ and $T$ both have increasing failure rate, a restriction of the kind Whitt proposes to study \cite[Section 7]{Whitt}? This needs an ordering of $J$ within that class and then control of $D_\lambda$ at positive rates.
+
+\emph{Mean waiting time.} Conjecture 1.2 of \cite{Whitt} asks for $\E W_S<\E W_T$ when $S\lec T$ and the laws differ. The identity of Proposition~\ref{prop:identity} counts the time during which all servers are busy and does not count the customers who wait, so it does not reach $\E W_S$. The leading light-traffic term of $\E W_S$, obtained by integrating \eqref{eq:BS}, is ordered as the conjecture predicts. Is there a fixed arrival rate and a pair $S\lec T$ with $\E W_S>\E W_T$?
+
+\section*{Acknowledgements and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Data and code availability}
+The program in the folder \texttt{code}, distributed with this paper, checks Theorem~\ref{thm:explicit}. It also compares \eqref{eq:light} with exact values for one mixture and $s=2,3$, and computes $J(E_k)$. The Math Brain atlas of the author's public work is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The paper started from counterexamples to Conjecture~\ref{conj} produced by AI research agents working for the author. Their work contains the pairs $S,T$ and $S,\beta T$ of Theorem~\ref{thm:explicit} with the method of proof, an identity between the waiting queue and the loss queue equivalent to Proposition~\ref{prop:identity}, the expansion \eqref{eq:light} with $J$ given by \eqref{eq:J} for strictly positive service times with finite variance, and, for laws of decreasing failure rate, the comparison with exponential service through the new-worse-than-used property, with a strictly positive comparison law. Claude Sonnet 5.6 (Anthropic) wrote the proof of Proposition~\ref{prop:identity} given here, which adds one arrival at a time, stated Theorems~\ref{thm:light} and~\ref{thm:main} in the present form, wrote the check program and wrote the text. No proof assistant was used. The conjecture is due to Whitt \cite{Whitt}, and the leading term \eqref{eq:BS} to Burman and Smith \cite{BS}. The workload recursion is that of Kiefer and Wolfowitz \cite{KW}. The stationary law of the loss queue is due to Sevast'yanov \cite{Se} and Tak\'acs \cite{Ta}. The comparison laws that are zero or exponential are the family solved by Whitt \cite[Section 6]{Whitt}. The agents worked inside the Brain framework~\cite{BrainFramework}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\appendix
+\section{Notation}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+symbol & meaning & first appears\\
+\midrule
+$\lambda$, $s$ & arrival rate, number of servers & \S1\\
+$S$, $T$ & service times & \S1\\
+$W_S$ & stationary waiting time with service law $S$ & \S1\\
+$\lest$, $\leic$, $\lec$ & stochastic, increasing convex and convex order & \S1\\
+$m$, $L(t)$ & $\E S$, $\E(S-t)^+$ & \S1\\
+$R_i$, $R_{(i)}$ & equilibrium residual service times, in increasing order & \S1\\
+$J$ & $\E\min\{S,R_{(2)}-R_{(1)}\}$ & \S1\\
+$U$, $T_\varepsilon$ & comparison service laws & \S1\\
+$B(s,a)$ & Erlang's loss probability & \S1\\
+$D_\lambda$ & extra time with all servers busy & \S1\\
+$V(t)$, $f$ & workload vector, indicator that all servers are busy & \S2\\
+$v\oplus x$, $\Phi_t$, $g_t$ & added customer, waiting queue, change in $f$ & \S2\\
+$H$, $h$ & $L/m$, $\P(S>\cdot)/m$ & \S4\\
+$Q_{\mathcal A}$, $\theta$, $\eta$ & restricted generator and two solutions & \S5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{As}
+S.~Asmussen,
+\emph{Applied probability and queues},
+2nd ed., Springer, New York, 2003.
+
+\bibitem{BP}
+R.~E.~Barlow and F.~Proschan,
+\emph{Statistical theory of reliability and life testing: probability models},
+Holt, Rinehart and Winston, New York, 1975.
+
+\bibitem{BS}
+D.~Y.~Burman and D.~R.~Smith,
+\emph{A light-traffic theorem for multi-server queues},
+Math.\ Oper.\ Res.\ \textbf{8} (1983), 15--25. \url{https://doi.org/10.1287/moor.8.1.15}.
+
+\bibitem{DR}
+D.~J.~Daley and T.~Rolski,
+\emph{Some comparability results for waiting times in single- and many-server queues},
+J.\ Appl.\ Probab.\ \textbf{21} (1984), 887--900. \url{https://doi.org/10.1017/s0021900200037578}.
+
+\bibitem{GHDZ}
+V.~Gupta, M.~Harchol-Balter, J.~G.~Dai and B.~Zwart,
+\emph{On the inapproximability of $M/G/K$: why two moments of job size distribution are not enough},
+Queueing Syst.\ \textbf{64} (2010), 5--48. \url{https://doi.org/10.1007/s11134-009-9133-x}.
+
+\bibitem{KW}
+J.~Kiefer and J.~Wolfowitz,
+\emph{On the theory of queues with many servers},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{78} (1955), 1--18. \url{https://doi.org/10.1090/S0002-9947-1955-0066587-3}.
+
+\bibitem{MS}
+A.~M\"uller and D.~Stoyan,
+\emph{Comparison methods for stochastic models and risks},
+Wiley, Chichester, 2002.
+
+\bibitem{RS76}
+T.~Rolski and D.~Stoyan,
+\emph{On the comparison of waiting times in $GI/G/1$ queues},
+Oper.\ Res.\ \textbf{24} (1976), 197--200. \url{https://doi.org/10.1287/opre.24.1.197}.
+
+\bibitem{Se}
+B.~A.~Sevast'yanov,
+\emph{An ergodic theorem for Markov processes and its application to telephone systems with refusals},
+Theory Probab.\ Appl.\ \textbf{2} (1957), 104--112. \url{https://doi.org/10.1137/1102005}.
+
+\bibitem{Ta}
+L.~Tak\'acs,
+\emph{On Erlang's formula},
+Ann.\ Math.\ Statist.\ \textbf{40} (1969), 71--78. \url{https://doi.org/10.1214/aoms/1177697805}.
+
+\bibitem{Whitt}
+W.~Whitt,
+\emph{Comparison conjectures about the $M/G/s$ queue},
+Oper.\ Res.\ Lett.\ \textbf{2} (1983), 203--209. \url{https://doi.org/10.1016/0167-6377(83)90026-3}.
+
+\bibitem{Wolff82}
+R.~W.~Wolff,
+\emph{Poisson arrivals see time averages},
+Oper.\ Res.\ \textbf{30} (1982), 223--231. \url{https://doi.org/10.1287/opre.30.2.223}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\end{document}
